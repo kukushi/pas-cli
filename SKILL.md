@@ -50,8 +50,13 @@ If the vault is locked (exit code 4 on status), ask the user if they'd like to u
 * **Piped/Non-interactive**:
   If the agent has access to a secure credential input or the user provides a password in a prompt, pipe it:
   ```bash
-  echo -n "YOUR_PASSWORD" | pso unlock --password-stdin
+  pso unlock --password-stdin <<EOF
+  YOUR_PASSWORD
+  EOF
   ```
+  > [!NOTE]
+  > Avoid using `echo "YOUR_PASSWORD"` as command-line arguments to `echo` can be leaked in the process table (`ps`).
+
   > [!WARNING]
   > Never print the raw password in logs or command outputs.
 
